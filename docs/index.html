@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>链接去追踪 · Tracker Remover</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#183832;font:16px/1.6 system-ui,sans-serif}
+main{width:min(640px,92%);margin:clamp(30px,10vh,120px) auto}
+small{letter-spacing:.12em;font-weight:650;color:#397665}h1{font-size:clamp(28px,6vw,38px);margin:8px 0;letter-spacing:-.04em}
+p{margin:6px 0 20px;color:#50655e}section{background:#fff;border:1px solid #dae3dc;border-radius:18px;padding:clamp(16px,5vw,28px);box-shadow:0 10px 30px #244a3610}
+label{font-weight:650}textarea{display:block;width:100%;background:#fcfdfb;color:inherit;font:inherit;border:1px solid #b6c9c1;padding:12px;border-radius:10px;margin:8px 0 16px;resize:vertical}
+button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:10px 19px;background:#14604e;color:white;cursor:pointer}
+button:hover{filter:brightness(.93)}button[type=reset]{background:#eaf1ed;color:#235444;margin-left:8px}
+:focus-visible{outline:3px solid #69b99d;outline-offset:2px}#status{color:#8c4813;overflow-wrap:anywhere}
+#status:not(:empty),#result{margin-top:18px}aside{margin:18px 4px;font-size:14px;color:#50655e}summary{cursor:pointer;font-weight:bold}
+</style>
+<main>
+<small>TRACKER REMOVER</small>
+<h1>去除链接追踪参数</h1>
+<p>粘贴分享文案或网址，只在当前浏览器处理。</p>
+<section>
+<form>
+<label for="source">原始内容</label>
+<textarea id="source" rows="5" placeholder="粘贴包含 http:// 或 https:// 的文字" required></textarea>
+<button>清理链接</button><button type="reset">清空</button>
+</form>
+<div id="status" role="status"></div>
+<div id="result" hidden>
+<label for="output">处理结果</label>
+<textarea id="output" rows="3" readonly></textarea>
+<button id="copy">复制链接</button>
+</div>
+</section>
+<aside>每次只处理第一条链接。遇到短链接，请先自行展开，再粘贴完整地址。
+<details><summary>查看处理规则</summary>
+<p>小红书保留 xsec_token 并设置来源参数，微信公众号移除 chksm 及之后的参数，网易云音乐保留第一项参数。X 链接沿用原版规则，改为 fixupx.com。其他网址移除全部查询参数，可能影响搜索、登录或带签名的链接，请核对结果后再分享。</p></details>
+</aside>
+</main>
+<script src="./app.js"></script>
+</html>
